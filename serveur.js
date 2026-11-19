@@ -1,5 +1,5 @@
 import http from "node:http";
-import { app } from "./app.js";
+import { app } from "./statique.js";
 
 const serveur = http.createServer(app);
 

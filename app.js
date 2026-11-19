@@ -1,4 +1,3 @@
-// Une application web = une fonction (requête, réponse)
 export function app(req, res) {
   if (req.method === "GET" && req.url === "/") {
     res.writeHead(200, {

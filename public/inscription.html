@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir artisan · Souqly</title>
+</head>
+<body>
+  <main>
+    <h1>Devenir artisan sur Souqly</h1>
+
+    <form action="/artisans" method="post">
+      <label for="nom">Nom complet</label>
+      <input type="text" id="nom" name="nom"
+             required minlength="3" value="Fatima Zahra">
+
+      <label for="email">Courriel</label>
+      <input type="email" id="email" name="email"
+             required value="fatima@exemple.ma">
+
+      <label for="telephone">Téléphone</label>
+      <input type="tel" id="telephone" name="telephone"
+             pattern="0[67][0-9]{8}"
+             title="Saisissez un numéro marocain de 10 chiffres commençant par 06 ou 07"
+             required>
+
+      <label for="site">Site ou page Instagram</label>
+      <input type="url" id="site" name="site"
+             placeholder="https://instagram.com/...">
+
+      <label for="ville">Ville</label>
+      <select id="ville" name="ville">
+        <option value="safi" selected>Safi</option>
+        <option value="fes">Fès</option>
+        <option value="marrakech">Marrakech</option>
+      </select>
+
+      <fieldset>
+        <legend>Spécialités</legend>
+        <label><input type="checkbox" name="specialites"
+                      value="poterie" checked> Poterie</label>
+        <label><input type="checkbox" name="specialites"
+                      value="tapis"> Tapis</label>
+        <label><input type="checkbox" name="specialites"
+                      value="zellige" checked> Zellige</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Livraison</legend>
+        <label><input type="radio" name="livraison"
+                      value="moi-meme"> Je livre moi-même</label>
+        <label><input type="radio" name="livraison"
+                      value="souqly" checked> Par Souqly</label>
+      </fieldset>
+
+      <label for="presentation">Présentation</label>
+      <textarea id="presentation" name="presentation">Potière depuis 20 ans.</textarea>
+
+      <input type="hidden" name="source" value="page-accueil">
+
+      <label for="parrain">Parrain</label>
+      <input type="text" id="parrain" value="Ahmed">
+
+      <button type="submit">Envoyer ma candidature</button>
+    </form>
+  </main>
+</body>
+</html>
