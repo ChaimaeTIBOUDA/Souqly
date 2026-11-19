@@ -4,9 +4,25 @@ export function app(req, res) {
     res.writeHead(200, {
       "Content-Type": "text/html; charset=utf-8"
     });
-    res.end(
-      "<!DOCTYPE html><html lang='fr'><title>Souqly</title><h1>Souqly arrive bientôt</h1></html>"
-    );
+    res.end(`
+      <!DOCTYPE html>
+      <html lang='fr'>
+      <head>
+        <meta charset='utf-8'>
+        <title>A propos . Souqly</title>
+      </head>
+      <body>
+        <h1>A propos de Souqly</h1>
+        <p>Souqly réunit les artistes du Maroc</p>
+        <h2>Nos catégories</h2>
+        <ul>
+          <li>Poterie</li>
+          <li>Tapis</li>
+          <li>Maroquinerie</li>
+        </ul>
+      </body>
+      </html>
+    `);
 
   } else if (req.url === "/api/statut") {
     res.writeHead(200, {
@@ -16,8 +32,18 @@ export function app(req, res) {
       application: "Souqly",
       etat: "en construction"
     }));
+  }
+    else if (req.method === "GET" && req.url === "/api/produit") {
+      res.writeHead(200, {
+        "Content-Type": "application/json"
+      });
+      res.end(JSON.stringify({
+           nom: "Tajine en terre cuite", prix: 180, ville: "Safi" 
+        
+      }));
+    }
 
-  } else {
+   else {
     res.writeHead(404, {
       "Content-Type": "text/plain; charset=utf-8"
     });
