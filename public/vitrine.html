@@ -1,39 +1,136 @@
+
 <!DOCTYPE html>
- <html lang="fr">
- <head>
- <meta charset="utf-8"><meta name="viewport" content="width=device-width,
-initial-scale=1">
- <title>Souqly · Vitrine</title><link rel="stylesheet" href="style.css">
- </head>
- <body>
- <header class="entete">
- <a class="logo" href="/">Souqly</a>
- <input class="recherche" type="search" placeholder="Rechercher un produit..."
-aria-label="Rechercher">
- <button class="panier">Panier (0)</button>
- </header>
- <main class="vitrine">
- <article class="carte"><span class="badge">−15 %</span><div class="visuel">🏺
-</div>
- <div class="infos"><h2>Tajine en terre cuite</h2><p class="artisan">Fatima ·
-Safi</p><p class="prix">153 DH</p></div></article>
- <article class="carte"><div class="visuel">🧶</div>
- <div class="infos"><h2>Tapis Beni Ouarain</h2><p class="artisan">Itto ·
-Azrou</p><p class="prix">2 400 DH</p></div></article>
- <article class="carte"><div class="visuel">👞</div>
- <div class="infos"><h2>Babouches en cuir</h2><p class="artisan">Omar ·
-Fès</p><p class="prix">220 DH</p></div></article>
- <article class="carte"><div class="visuel">🫙</div>
- <div class="infos"><h2>Huile d'argan 250 ml</h2><p
-class="artisan">Coopérative Tifaout · Agadir</p><p class="prix">95 DH</p></div>
-</article>
- <article class="carte"><div class="visuel">🪔</div>
- <div class="infos"><h2>Lanterne en cuivre</h2><p class="artisan">Youssef ·
-Marrakech</p><p class="prix">340 DH</p></div></article>
- <article class="carte"><div class="visuel">🧺</div>
- <div class="infos"><h2>Panier en doum</h2><p class="artisan">Khadija ·
-Essaouira</p><p class="prix">120 DH</p></div></article>
- </main>
- <footer class="pied">© Souqly · L'artisanat marocain en direct</footer>
- </body>
-29 </html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souqly - Artisanat marocain</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .entete {
+            padding: 20px;
+            background: #244a3d;
+            color: white;
+        }
+
+        .filtres {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .filtres input,
+        .filtres select,
+        button {
+            padding: 10px;
+        }
+
+        .vitrine {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .carte {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .visuel {
+            font-size: 50px;
+            text-align: center;
+        }
+
+        .prix {
+            font-weight: bold;
+        }
+
+        .panier-zone {
+            margin: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+
+        #liste-panier li {
+            margin: 10px 0;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="entete">
+        <h1>Souqly</h1>
+        <p>L'artisanat marocain en direct</p>
+        <p>
+            Mon panier :
+            <span id="compteur">0</span> article(s)
+        </p>
+    </header>
+
+    <section class="filtres" aria-label="Filtres des produits">
+
+        <input
+            type="search"
+            id="recherche"
+            placeholder="Rechercher un produit..."
+            aria-label="Rechercher un produit"
+        >
+
+        <select id="categorie" aria-label="Catégorie">
+            <option value="">Toutes les catégories</option>
+        </select>
+
+        <select id="tri" aria-label="Trier les produits">
+            <option value="nom">Nom</option>
+            <option value="prix-croissant">
+                Prix croissant
+            </option>
+            <option value="prix-decroissant">
+                Prix décroissant
+            </option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="stock">
+            En stock uniquement
+        </label>
+
+    </section>
+
+    <main id="produits" class="vitrine"></main>
+
+    <aside class="panier-zone">
+        <h2>Mon panier</h2>
+
+        <ul id="liste-panier"></ul>
+
+        <p>
+            Total :
+            <strong id="total">0 DH</strong>
+        </p>
+    </aside>
+
+    <footer>
+        <p>© Souqly - Artisanat marocain</p>
+    </footer>
+
+    <script type="module" src="vitrine.js"></script>
+
+</body>
+</html>
